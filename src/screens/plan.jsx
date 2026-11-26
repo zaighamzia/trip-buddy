@@ -561,7 +561,7 @@ export function TaskRow({ trip, t, onEdit }) {
       <button className="tick" aria-pressed={!!t.done} aria-label={(t.done ? 'Undo ' : 'Done: ') + t.title} onClick={() => up(trip, d => { const x = d.tasks.find(y => y.id === t.id); x.done = !x.done; })}><Icon n="check" s={16} /></button>
       <button className="ctext" onClick={onEdit || (() => go('trip/' + trip.id + '/plan/checklist'))}>
         <span>{t.title}</span>
-        {(when || t.note) && <small className={late ? 'warnt' : ''}>{[when, t.note].filter(Boolean).join(' · ')}</small>}
+        {(when || t.note) && <small className="clamp">{when && <span className={late ? 'warnt' : ''}>{when}</span>}{when && t.note ? ' · ' : ''}{t.note}</small>}
       </button>
     </li>
   );
@@ -653,7 +653,9 @@ export function DocCard({ trip, doc, onClick }) {
         <span className="strong">{doc.title || label(DOC_TYPES, doc.type)}</span>
         <span className="small muted">{[nameOf(trip, doc.who || 'shared'), doc.country, doc.expires ? 'Expires ' + fmtShort(doc.expires) + ' ' + doc.expires.slice(0, 4) : ''].filter(Boolean).join(' · ')}{doc.files?.length ? ' · ' + plural(doc.files.length, 'file') : ''}</span>
         {warn && <span className="small warnt">{warn}</span>}
+        {doc.note && <span className="small muted prewrap">{doc.note}</span>}
       </button>
+      {doc.link && <Ext href={doc.link}>Open the online copy</Ext>}
       {doc.number && (
         <div className="dnum">
           <span className="mono">{shown ? doc.number : mask(doc.number)}</span>

@@ -82,6 +82,7 @@ export const docFields = trip => [
   { k: 'expires', label: 'Expires', type: 'date' },
   { k: 'note', label: 'Notes', type: 'textarea' },
   { k: 'files', label: 'Scans and photos', type: 'files' },
+  { k: 'link', label: 'Link to a copy online (optional)', type: 'url', hint: 'For example a Google Drive file. Needs internet to open.' },
 ];
 
 export const contactFields = () => [

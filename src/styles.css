@@ -325,3 +325,7 @@ details summary { cursor: pointer; padding: 6px 0; }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 @media print { .tabbar, .fab, .tophead .seg, .iconbtn { display: none !important; } }
+
+/* long notes and links must wrap instead of widening the page */
+.small, .prewrap, .ctext, .ibody, .bbody, .pmain, .dmain, .bubble, .card p { overflow-wrap: anywhere; }
+.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

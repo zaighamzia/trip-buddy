@@ -189,7 +189,9 @@ function StayCard({ trip, stay }) {
         {b.phone && <a className="btn sm" href={'tel:' + b.phone.replace(/[^\d+]/g, '')}><Icon n="phone" s={16} />Call</a>}
         {b.address && <button className="btn sm" onClick={async () => { try { await navigator.clipboard.writeText(b.address); toast('Address copied for the driver'); } catch { toast('Copy is blocked here'); } }}><Icon n="copy" s={16} />Copy address</button>}
         {(b.files || []).map(f => <button key={f.id} className="btn sm" onClick={async () => { if (f.missing || !(await openFile(f.id))) toast('That file is on another phone'); }}><Icon n="clip" s={16} />{f.name.slice(0, 18)}</button>)}
+        {b.link && <a className="btn sm" href={b.link} target="_blank" rel="noopener noreferrer"><Icon n="out" s={16} />Confirmation</a>}
       </div>
+      {b.note && <p className="small muted prewrap">{b.note}</p>}
     </section>
   );
 }
